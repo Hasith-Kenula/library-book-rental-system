@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f5f7f5;
+  --color-surface: #ffffff;
+
+  --color-primary: #2d6a4f;
+  --color-primary-light: #b7e4c7;
+  --color-primary-dark: #1b4332;
+
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+
+  --color-border: #e5e7eb;
+
+  --color-success: #2d6a4f;
+  --color-error: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+input {
+  /* font: inherit; */
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  /* color: inherit; */
+  text-decoration: none;
+}
+
+button {
+  /* cursor: pointer; */
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 font-semibold text-white transition duration-200 hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-white px-5 py-3 font-semibold text-text-primary transition duration-200 hover:border-primary hover:bg-primary-light/20;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-border bg-white px-4 py-3 text-text-primary outline-none transition placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/15;
+  }
+
+  .card {
+    @apply rounded-2xl border border-border bg-white shadow-sm;
+  }
+}
+
+::selection {
+  background-color: #b7e4c7;
+  color: #111827;
+}
