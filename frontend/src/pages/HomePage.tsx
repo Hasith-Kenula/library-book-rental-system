@@ -14,6 +14,7 @@ import {
 
 import type { Book } from "../types/book.types";
 import { getBooks, getBookCoverUrl } from "../services/bookService";
+import AxiosErrorString from "../utils/AxiosError";
 
 const categories = [
     {
@@ -66,8 +67,10 @@ const HomePage = () => {
                 });
 
                 setFeaturedBooks(result.books);
-            } catch {
-                setBooksError("Unable to load featured books. Please try again.");
+            } catch (error) {
+                setBooksError(
+                    AxiosErrorString(error, "Unable to load featured books. Please try again.")
+                );
             } finally {
                 setLoadingBooks(false);
             }

@@ -4,6 +4,7 @@ import { BookOpen, CalendarDays, Package, RefreshCw } from "lucide-react";
 
 import type { Order } from "../types/order.type";
 import { getMyOrders } from "../services/orderService";
+import AxiosErrorString from "../utils/AxiosError";
 
 
 const MyRentalsPage = () => {
@@ -20,7 +21,9 @@ const MyRentalsPage = () => {
                 const data = await getMyOrders();
                 setOrders(data);
             } catch (err: unknown) {
-                setError("Unable to load your rental history. Please try again.");
+                setError(
+                    AxiosErrorString(err, "Unable to load your rental history. Please try again.")
+                );
             } finally {
                 setLoading(false);
             }

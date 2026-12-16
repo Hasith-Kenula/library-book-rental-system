@@ -13,6 +13,7 @@ import {
 import useCart from "../context/CartContext/useCart";
 import useAuth from "../context/AuthContext/useAuth";
 import { getBookCoverUrl } from "../services/bookService";
+import AxiosErrorString from "../utils/AxiosError";
 
 const CartPage = () => {
     const {
@@ -42,9 +43,7 @@ const CartPage = () => {
             await updateCartItem(bookId, format, quantity);
         } catch (err) {
             setError(
-                err instanceof Error
-                    ? err.message
-                    : "Unable to update cart quantity.",
+                AxiosErrorString(err, "Unable to update cart quantity.")
             );
         } finally {
             setUpdatingItem(null);
@@ -63,9 +62,7 @@ const CartPage = () => {
             await removeCartItem(bookId, format);
         } catch (err) {
             setError(
-                err instanceof Error
-                    ? err.message
-                    : "Unable to remove item from cart.",
+                AxiosErrorString(err, "Unable to remove item from cart.")
             );
         } finally {
             setUpdatingItem(null);

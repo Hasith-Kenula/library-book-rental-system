@@ -5,6 +5,8 @@ import type { BookDetails, BookFormat } from "../types/book.types";
 import { getBookById, getBookCoverUrl } from "../services/bookService";
 import { ArrowLeft, BookOpen, Loader2, Minus, Plus, ShoppingCart } from "lucide-react";
 import useCart from "../context/CartContext/useCart";
+import { AxiosError } from "axios";
+import AxiosErrorString from "../utils/AxiosError";
 
 const RENTAL_FEES: Record<BookFormat, number> = {
     "E-Book": 200,
@@ -49,9 +51,7 @@ const BookDetailsPage = () => {
                 setQuantity(1);
             } catch (error) {
                 setError(
-                    error instanceof Error
-                        ? error.message
-                        : "Unable to load details. Please try again."
+                    AxiosErrorString(error, "Unable to load details. Please try again.")
                 );
             } finally {
                 setLoading(false);
